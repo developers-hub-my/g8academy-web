@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { pricing, levels } from '../../data/site';
+import workshop from '../../assets/photos/workshop.jpg';
 
 // Inline Lucide paths (play, list-checks, badge-check, search-check), as the app draws them.
 const steps = [
@@ -9,19 +11,28 @@ const steps = [
   { icon: '<path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>', title: 'Anyone verifies it', body: 'A hiring manager opens the link and sees the level, what was tested and whether it is still valid. No account.' },
 ];
 ---
-<section id="how" class="mt-16 scroll-mt-24" aria-labelledby="how-heading">
-  <p class="eyebrow">How it works</p>
-  <h2 id="how-heading" class="mt-2 text-3xl font-extrabold tracking-tight text-navy text-balance">Watching isn’t the finish line. Proving it is.</h2>
-  <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-    {steps.map((s, i) => (
-      <li class="rounded-xl border border-line bg-surface p-5">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-xs text-muted">{String(i + 1).padStart(2, '0')}</span>
-          <svg class="h-4 w-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icon} />
-        </div>
-        <h3 class="mt-3 font-bold text-navy">{s.title}</h3>
-        <p class="mt-1 text-sm text-muted">{s.body}</p>
-      </li>
-    ))}
-  </ol>
+<section id="how" class="section-y scroll-mt-20 bg-page" aria-labelledby="how-heading">
+  <div class="container-page grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:sticky lg:top-28 lg:col-span-5">
+      <Image src={workshop} alt="An instructor teaching a class of developers" widths={[480, 800, 1000]} sizes="(min-width: 1024px) 40vw, 100vw" class="aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-[4/5]" />
+    </div>
+    <div class="lg:col-span-7">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-heading" class="h-display mt-3 text-navy">Watching isn’t the finish line. Proving it is.</h2>
+      <ol class="mt-10">
+        {steps.map((s, i) => (
+          <li class="grid grid-cols-[3rem_1fr] gap-x-5 border-t border-line py-7 sm:grid-cols-[4.5rem_1fr]">
+            <span class="text-[32px] leading-none font-extrabold tracking-[-0.04em] text-eyebrow sm:text-[44px]" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="flex items-center gap-2.5 text-xl font-bold text-navy">
+                <svg class="h-5 w-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icon} />
+                {s.title}
+              </h3>
+              <p class="mt-2 max-w-[36em] text-[17px] leading-relaxed text-ink">{s.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
 </section>

@@ -1,0 +1,23 @@
+---
+/* Seats for organisations: the app's seat-pack line, given its own split band. */
+import { Image } from 'astro:assets';
+import { pricing as p, rm, site } from '../../data/site';
+import teams from '../../assets/photos/teams.jpg';
+---
+<section id="teams" class="on-midnight scroll-mt-20 bg-midnight text-white" aria-labelledby="teams-heading">
+  <div class="grid lg:grid-cols-2">
+    <Image src={teams} alt="A team of developers working together at laptops" widths={[640, 960, 1200]} sizes="(min-width: 1024px) 50vw, 100vw" class="aspect-[3/2] h-full w-full object-cover lg:aspect-auto" />
+    <div class="flex flex-col justify-center gap-5 px-4 py-16 sm:px-6 lg:max-w-[40rem] lg:px-16 lg:py-28">
+      <p class="eyebrow text-mist">For teams</p>
+      <h2 id="teams-heading" class="h-display">Training a team of {p.seatMinimum} or more?</h2>
+      <p class="text-lg leading-relaxed text-midnight-ink">
+        Seats are {rm(p.seatPrice)} per person per year, with SSO and cohort reports.
+      </p>
+      <div>
+        <a href={`mailto:${site.email}?subject=DevHub%20Academy%20for%20teams`} class="inline-flex h-12 items-center gap-2 rounded-xl bg-coral px-6 font-bold text-midnight transition-opacity duration-200 hover:opacity-90">
+          Talk to us <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

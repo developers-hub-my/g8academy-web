@@ -1,19 +1,24 @@
 ---
+import { Image } from 'astro:assets';
 import { faqs } from '../../data/site';
+import handshake from '../../assets/photos/step-show.jpg';
 ---
-<section id="faq" class="section-y scroll-mt-20 bg-page" aria-labelledby="faq-heading">
-  <div class="container-page max-w-[860px]">
-    <h2 id="faq-heading" class="mb-7 text-[clamp(28px,3.4vw,40px)] leading-tight font-extrabold tracking-[-0.03em] text-navy">Questions</h2>
-    <div class="flex flex-col gap-2.5">
+<section id="faq" class="section-y scroll-mt-20 border-t border-line bg-surface" aria-labelledby="faq-heading">
+  <div class="container-page grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:sticky lg:top-28 lg:col-span-4">
+      <h2 id="faq-heading" class="h-display text-navy">Questions</h2>
+      <Image src={handshake} alt="A candidate and an interviewer shaking hands" widths={[400, 800]} sizes="(min-width: 1024px) 30vw, 100vw" class="mt-8 hidden aspect-[4/3] w-full rounded-2xl object-cover lg:block" />
+    </div>
+    <div class="flex flex-col gap-2.5 lg:col-span-8">
       {faqs.map((f) => (
-        <details class="group rounded-[14px] border border-line bg-surface px-5 sm:px-[22px]">
+        <details class="group rounded-[14px] border border-line bg-page px-5 sm:px-[22px]">
           <summary class="flex cursor-pointer items-start justify-between gap-4 rounded-[10px] py-5 text-[17px] font-bold text-navy">
             <span>{f.q}</span>
             <svg viewBox="0 0 20 20" class="mt-1 h-4 w-4 flex-none text-muted transition-transform duration-200 group-open:rotate-180" fill="none" aria-hidden="true">
               <path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </summary>
-          <p class="mb-5 text-[15px] leading-relaxed text-muted">{f.a}</p>
+          <p class="mb-5 text-[15px] leading-relaxed text-ink">{f.a}</p>
         </details>
       ))}
     </div>

@@ -1,23 +1,26 @@
 ---
-/* Hiring: the real verify desk, a GET form straight into the app. */
+/* Hiring: the real verify desk, a GET form straight into the app, beside a photograph of a CV being read. */
+import { Image } from 'astro:assets';
 import { site } from '../../data/site';
+import cv from '../../assets/photos/credentials.jpg';
 ---
-<section id="verify" class="mt-16 scroll-mt-24 rounded-2xl border border-line bg-surface p-6 sm:p-10" aria-labelledby="verify-heading">
-  <div class="grid items-center gap-8 lg:grid-cols-2">
-    <div>
+<section id="verify" class="section-y scroll-mt-20 bg-page" aria-labelledby="verify-heading">
+  <div class="container-page grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+    <Image src={cv} alt="A hiring manager reading a printed CV" widths={[480, 800, 1000]} sizes="(min-width: 1024px) 42vw, 100vw" class="aspect-[4/3] w-full rounded-2xl object-cover lg:col-span-5" />
+    <div class="lg:col-span-7">
       <p class="eyebrow">Hiring?</p>
-      <h2 id="verify-heading" class="mt-2 text-3xl font-extrabold tracking-tight text-navy text-balance">Check a credential in one click.</h2>
-      <p class="mt-2 text-muted">Paste the ID or link from a CV. You’ll see the holder, level, what was tested, the certificate version and whether it is valid, expired or revoked. No account needed.</p>
+      <h2 id="verify-heading" class="h-display mt-3 text-navy">Check a credential in one click.</h2>
+      <p class="mt-4 max-w-[36em] text-[17px] leading-relaxed text-ink">Paste the ID or link from a CV. You’ll see the holder, level, what was tested, the certificate version and whether it is valid, expired or revoked. No account needed.</p>
+      <form method="get" action={`${site.app}/verify`} class="mt-8 flex flex-col gap-2 sm:flex-row" role="search">
+        <label for="cred-id" class="sr-only">Credential ID or verify link</label>
+        <input id="cred-id" name="id" type="text" required autocomplete="off" spellcheck="false"
+          class="h-12 min-w-0 flex-1 rounded-md border border-line-strong bg-surface px-3 font-mono text-sm text-navy placeholder:font-sans placeholder:text-muted"
+          placeholder="urn:uuid:… or a verify link" />
+        <button type="submit" class="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent px-5 font-semibold text-accent-fg transition-opacity duration-200 hover:opacity-90">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 11 2 2 4-4" /><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+          Verify
+        </button>
+      </form>
     </div>
-    <form method="get" action={`${site.app}/verify`} class="flex flex-col gap-2 sm:flex-row" role="search">
-      <label for="cred-id" class="sr-only">Credential ID or verify link</label>
-      <input id="cred-id" name="id" type="text" required autocomplete="off" spellcheck="false"
-        class="h-12 min-w-0 flex-1 rounded-md border border-line-strong bg-page px-3 font-mono text-sm text-navy placeholder:font-sans placeholder:text-muted"
-        placeholder="urn:uuid:… or a verify link" />
-      <button type="submit" class="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent px-5 font-semibold text-accent-fg transition-opacity duration-200 hover:opacity-90">
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 11 2 2 4-4" /><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
-        Verify
-      </button>
-    </form>
   </div>
 </section>

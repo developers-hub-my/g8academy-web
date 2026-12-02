@@ -1,39 +1,52 @@
 ---
+/* A full-bleed photo band opens the levels, then the three levels stand as
+   columns on midnight: each one a bar of the mark. */
+import { Image } from 'astro:assets';
 import LevelBars from '../LevelBars.astro';
-import LevelChip from '../LevelChip.astro';
 import { certificates, levels, pricing } from '../../data/site';
+import band from '../../assets/photos/cta.jpg';
 
 const num = (slug: string) => '#' + String(certificates.findIndex((c) => c.slug === slug) + 1).padStart(2, '0');
 ---
-<section id="levels" class="mt-16 scroll-mt-24" aria-labelledby="levels-heading">
-  <p class="eyebrow">Three levels</p>
-  <h2 id="levels-heading" class="mt-2 text-3xl font-extrabold tracking-tight text-navy text-balance">The bars in our logo are the path.</h2>
-  <p class="mt-2 max-w-2xl text-muted">
-    Take both Fundamentals, pick one Practitioner track, then finish with an Architect certificate. Each credential
-    lights another bar, and the pass mark is <span class="font-mono">{pricing.passMark}%</span> whoever pays.
-  </p>
-  <div class="mt-8 grid gap-4 lg:grid-cols-3">
+<section id="levels" class="on-midnight scroll-mt-20 bg-midnight text-white" aria-labelledby="levels-heading">
+  <div class="relative isolate overflow-hidden">
+    <Image src={band} alt="" widths={[800, 1200, 1600]} sizes="100vw" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+    <span class="absolute inset-0 -z-10 bg-midnight/85" aria-hidden="true"></span>
+    <div class="container-page grid gap-6 pt-20 pb-14 md:pt-28 lg:grid-cols-12 lg:items-end lg:gap-16">
+      <div class="lg:col-span-7">
+        <p class="eyebrow text-mist">Three levels</p>
+        <h2 id="levels-heading" class="h-display mt-3">The bars in our logo are the path.</h2>
+      </div>
+      <p class="text-[17px] leading-relaxed text-midnight-ink lg:col-span-5">
+        Take both Fundamentals, pick one Practitioner track, then finish with an Architect certificate. Each credential
+        lights another bar, and the pass mark is {pricing.passMark}% whoever pays.
+      </p>
+    </div>
+  </div>
+
+  <div class="container-page grid gap-12 pt-12 pb-20 md:grid-cols-3 md:gap-10 md:pb-28">
     {levels.map((l) => {
       const mine = certificates.filter((c) => c.level === l.n);
       return (
-        <article class="rounded-xl border border-line bg-surface p-6">
-          <div class="flex items-center justify-between">
-            <LevelChip level={l.n} />
-            <LevelBars level={l.n} dim="fill-line" class="h-6 w-6" />
-          </div>
-          <p class="mt-4 text-xl font-bold text-navy">“{l.claim}”</p>
-          <dl class="mt-4 space-y-2 text-sm">
-            <div class="flex justify-between"><dt class="text-muted">Notional hours</dt><dd class="font-mono tabular-nums">{l.hours}</dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-muted">Assessed by</dt><dd class="text-right">{l.assessment}</dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-muted">Requires</dt><dd class="text-right">{l.requires}</dd></div>
+        <article class="flex flex-col">
+          <LevelBars level={l.n} class="h-14 w-14" />
+          <h3 class="mt-6 text-[28px] font-extrabold tracking-[-0.03em]">{l.name}</h3>
+          <p class="mt-2 text-xl leading-snug font-semibold text-midnight-ink">“{l.claim}”</p>
+          <dl class="mt-6 space-y-2.5 border-t border-midnight-line pt-5 text-[15px]">
+            <div class="flex justify-between gap-4"><dt class="text-mist">Notional hours</dt><dd class="tabular-nums">{l.hours}</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-mist">Assessed by</dt><dd class="text-right">{l.assessment}</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-mist">Requires</dt><dd class="text-right">{l.requires}</dd></div>
             {mine.length > 0 && (
               <div class="flex justify-between gap-4">
-                <dt class="text-muted">{l.n === 2 ? 'Tracks, pick one' : 'Certificates'}</dt>
-                <dd class="text-right font-mono">{mine.map((c) => num(c.slug)).join(' ')}</dd>
+                <dt class="text-mist">{l.n === 2 ? 'Tracks, pick one' : 'Certificates'}</dt>
+                <dd class="text-right font-mono text-sm">{mine.map((c) => num(c.slug)).join(' ')}</dd>
               </div>
             )}
-            <div class="flex justify-between border-t border-line pt-2"><dt class="text-muted">Credential</dt><dd class="font-semibold text-navy tabular-nums">RM {l.price}</dd></div>
           </dl>
+          <p class="mt-6 flex items-baseline justify-between gap-4">
+            <span class="text-mist">Credential</span>
+            <span class="text-3xl font-extrabold tracking-[-0.03em] tabular-nums">RM {l.price}</span>
+          </p>
         </article>
       );
     })}

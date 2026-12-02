@@ -35,14 +35,14 @@ export const levels: Level[] = [
 
 /** The launch catalogue in path order (app: BrowseCatalogue::inPathOrder). Not yet published. */
 export const certificates = [
-  { slug: 'software-engineering-fundamentals', level: 1, track: 'Foundation', title: 'Software Engineering Fundamentals', tagline: 'Build, version and test an app as a team.' },
-  { slug: 'devops-fundamentals', level: 1, track: 'Platform engineering', title: 'DevOps Fundamentals', tagline: 'Package an app and ship it automatically.' },
-  { slug: 'devops-platform-engineering', level: 2, track: 'Platform engineering', title: 'DevOps & Platform Engineering', tagline: 'Run an app across test and live setups.' },
-  { slug: 'api-integration', level: 2, track: 'API-first', title: 'API & Integration', tagline: 'Connect systems and keep them secure.' },
-  { slug: 'observability-security', level: 2, track: 'Observability', title: 'Observability & Security', tagline: 'Spot problems in a live app and fix them.' },
-  { slug: 'modern-application-development', level: 2, track: 'Cross-platform mobile', title: 'Modern Application Development', tagline: 'Build a web app with a companion mobile app.' },
-  { slug: 'solutions-architect', level: 3, track: 'All tracks', title: 'Solutions Architect', tagline: 'Design a full system and defend it to a panel.' },
-  { slug: 'platform-devops-architect', level: 3, track: 'Platform · Observability', title: 'Platform & DevOps Architect', tagline: 'Design a platform for a real organisation.' },
+  { slug: 'software-engineering-fundamentals', photo: 'series-laravel', level: 1, track: 'Foundation', title: 'Software Engineering Fundamentals', tagline: 'Build, version and test an app as a team.' },
+  { slug: 'devops-fundamentals', photo: 'series-docker', level: 1, track: 'Platform engineering', title: 'DevOps Fundamentals', tagline: 'Package an app and ship it automatically.' },
+  { slug: 'devops-platform-engineering', photo: 'series-gateway', level: 2, track: 'Platform engineering', title: 'DevOps & Platform Engineering', tagline: 'Run an app across test and live setups.' },
+  { slug: 'api-integration', photo: 'series-api', level: 2, track: 'API-first', title: 'API & Integration', tagline: 'Connect systems and keep them secure.' },
+  { slug: 'observability-security', photo: 'series-identity', level: 2, track: 'Observability', title: 'Observability & Security', tagline: 'Spot problems in a live app and fix them.' },
+  { slug: 'modern-application-development', photo: 'series-mobile', level: 2, track: 'Cross-platform mobile', title: 'Modern Application Development', tagline: 'Build a web app with a companion mobile app.' },
+  { slug: 'solutions-architect', photo: 'series-architecture', level: 3, track: 'All tracks', title: 'Solutions Architect', tagline: 'Design a full system and defend it to a panel.' },
+  { slug: 'platform-devops-architect', photo: 'series-platform', level: 3, track: 'Platform · Observability', title: 'Platform & DevOps Architect', tagline: 'Design a platform for a real organisation.' },
 ] as const;
 
 /** Prices in MYR, excluding SST (app: PriceList + config/academy.php). */

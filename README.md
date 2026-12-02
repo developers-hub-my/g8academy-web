@@ -43,6 +43,27 @@ Tailwind v4 does **not** support `@theme` nested inside `@media` — doing so si
 
 Copy, levels, the launch catalogue, pricing and FAQ live in `src/data/site.ts`. The landing follows the app's former `welcome.blade.php`: same sections, copy and prices. Sections are in `src/components/sections/` and composed in `src/pages/index.astro`.
 
+## Photo credits
+
+Landing photos live in `src/assets/photos/` (optimised at build by `astro:assets`) and are used under the [Unsplash License](https://unsplash.com/license).
+
+| File | Used in | Photo | Photographer |
+|---|---|---|---|
+| `hero.jpg` | Hero | [unsplash.com/photos/fdGTi4IcaJc](https://unsplash.com/photos/fdGTi4IcaJc) | [Abu Saeid](https://unsplash.com/@abusaeid01) |
+| `workshop.jpg` | How it works | [unsplash.com/photos/vBg0dxwfIYM](https://unsplash.com/photos/vBg0dxwfIYM) | [Vitaly Gariev](https://unsplash.com/@silverkblack) |
+| `cta.jpg` | Levels band | [unsplash.com/photos/4mHaSX8zvJI](https://unsplash.com/photos/4mHaSX8zvJI) | [Jannis Brandt](https://unsplash.com/@jannisbrandt) |
+| `series-laravel.jpg` | Software Engineering Fundamentals | [unsplash.com/photos/OqtafYT5kTw](https://unsplash.com/photos/OqtafYT5kTw) | [Ilya Pavlov](https://unsplash.com/@ilyapavlov) |
+| `series-docker.jpg` | DevOps Fundamentals | [unsplash.com/photos/3jtEN0ZxT4Y](https://unsplash.com/photos/3jtEN0ZxT4Y) | [Bernd Dittrich](https://unsplash.com/@hdbernd) |
+| `series-gateway.jpg` | DevOps & Platform Engineering | [unsplash.com/photos/VHmBX7FnXw0](https://unsplash.com/photos/VHmBX7FnXw0) | [Domaintechnik](https://unsplash.com/@fslfsl) |
+| `series-api.jpg` | API & Integration | [unsplash.com/photos/ieic5Tq8YMk](https://unsplash.com/photos/ieic5Tq8YMk) | [Chris Ried](https://unsplash.com/@cdr6934) |
+| `series-identity.jpg` | Observability & Security | [unsplash.com/photos/mT7lXZPjk7U](https://unsplash.com/photos/mT7lXZPjk7U) | [FlyD](https://unsplash.com/@flyd2069) |
+| `series-mobile.jpg` | Modern Application Development | [unsplash.com/photos/sScmok4Iq1o](https://unsplash.com/photos/sScmok4Iq1o) | [Balázs Kétyi](https://unsplash.com/@balazsketyi) |
+| `series-architecture.jpg` | Solutions Architect | [unsplash.com/photos/26MJGnCM0Wc](https://unsplash.com/photos/26MJGnCM0Wc) | [Kaleidico](https://unsplash.com/@kaleidico) |
+| `series-platform.jpg` | Platform & DevOps Architect | [unsplash.com/photos/M5tzZtFCOfs](https://unsplash.com/photos/M5tzZtFCOfs) | [Taylor Vick](https://unsplash.com/@tvick) |
+| `teams.jpg` | For teams | [unsplash.com/photos/QckxruozjRg](https://unsplash.com/photos/QckxruozjRg) | [Annie Spratt](https://unsplash.com/@anniespratt) |
+| `credentials.jpg` | Verify | [unsplash.com/photos/9si2noVCVH8](https://unsplash.com/photos/9si2noVCVH8) | [Resume Genius](https://unsplash.com/@resumegenius) |
+| `step-show.jpg` | FAQ | [unsplash.com/photos/jEpZNyFSQwQ](https://unsplash.com/photos/jEpZNyFSQwQ) | [Vitaly Gariev](https://unsplash.com/@silverkblack) |
+
 ---
 
 *Developers Hub Sdn Bhd · devhub.my*
