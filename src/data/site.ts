@@ -6,12 +6,12 @@ export const site = {
   company: 'Developers Hub Sdn Bhd',
   registration: '202001019928 / 1376248-V',
   location: 'Johor Bahru, Malaysia',
-  // One host. The static marketing pages answer at `/`; the application owns
-  // /catalogue, /learn, /verify and the rest. Verify URLs are permanent and
-  // public, so this value can never change once a credential has been issued.
-  // (Moved from academy.devhub.my before any was issued; the old host 301s here.)
+  // Two hosts: this static site on the apex, the application (catalogue,
+  // learn, verify, MCP) on app.*. Verify URLs are permanent and public, so
+  // `app` can never change once a credential has been issued. (Moved from
+  // academy.devhub.my before any was; the old host 301s at Cloudflare.)
   url: 'https://devhubacademy.my',
-  app: 'https://devhubacademy.my',
+  app: 'https://app.devhubacademy.my',
   email: 'hello@devhub.my',
 } as const;
 
