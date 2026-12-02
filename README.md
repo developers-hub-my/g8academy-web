@@ -49,7 +49,7 @@ Landing photos live in `src/assets/photos/` (optimised at build by `astro:assets
 
 | File | Used in | Photo | Photographer |
 |---|---|---|---|
-| `hero.jpg` | Hero | [unsplash.com/photos/fdGTi4IcaJc](https://unsplash.com/photos/fdGTi4IcaJc) | [Abu Saeid](https://unsplash.com/@abusaeid01) |
+| `hero.jpg` | Hero | [unsplash.com/photos/9A2u8LwCpVE](https://unsplash.com/photos/9A2u8LwCpVE) | [litoon dev](https://unsplash.com/@litoondev) |
 | `workshop.jpg` | How it works | [unsplash.com/photos/vBg0dxwfIYM](https://unsplash.com/photos/vBg0dxwfIYM) | [Vitaly Gariev](https://unsplash.com/@silverkblack) |
 | `cta.jpg` | Levels band | [unsplash.com/photos/4mHaSX8zvJI](https://unsplash.com/photos/4mHaSX8zvJI) | [Jannis Brandt](https://unsplash.com/@jannisbrandt) |
 | `series-laravel.jpg` | Software Engineering Fundamentals | [unsplash.com/photos/OqtafYT5kTw](https://unsplash.com/photos/OqtafYT5kTw) | [Ilya Pavlov](https://unsplash.com/@ilyapavlov) |
