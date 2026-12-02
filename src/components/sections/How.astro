@@ -1,39 +1,38 @@
 ---
-import Section from '../Section.astro';
-import { steps } from '../../data/site';
+import { Image } from 'astro:assets';
+import { pricing, levels } from '../../data/site';
+import workshop from '../../assets/photos/workshop.jpg';
+
+// Inline Lucide paths (play, list-checks, badge-check, search-check), as the app draws them.
+const steps = [
+  { icon: '<path d="M6 3l14 9-14 9V3z"/>', title: 'Watch', body: 'Short episodes built around one real project, with captions, chapters, the code, and AI-assisted development throughout.' },
+  { icon: '<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>', title: 'Assess', body: `Watch ${pricing.unlockAt}% and it unlocks. ${levels[0].assessment} at Fundamentals, a ${levels[1].assessment.toLowerCase()} at Practitioner, a capstone defended to a panel at Architect.` },
+  { icon: '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>', title: 'Get the credential', body: 'A signed Open Badge 3.0, bound to the exact certificate version you passed. Add it to LinkedIn in one step.' },
+  { icon: '<path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>', title: 'Anyone verifies it', body: 'A hiring manager opens the link and sees the level, what was tested and whether it is still valid. No account.' },
+];
 ---
-<Section
-  id="how"
-  eyebrow="How it works"
-  title="Watching isn’t the finish line. Proving it is."
-  lede="Every series ends in an assessment. Pass it and you get a credential with its own public page."
->
-  <ol class="grid gap-5 md:grid-cols-3">
-    {steps.map((s) => (
-      <li class="flex flex-col overflow-hidden rounded-[18px] border border-line bg-surface">
-        <div class="relative aspect-[16/9] bg-midnight">
-          <img src={s.photo} alt={s.photoAlt} loading="lazy" decoding="async" width="800" height="450" class="h-full w-full object-cover" />
-          <span class="absolute inset-0 bg-midnight/25" aria-hidden="true"></span>
-        </div>
-        <div class="flex flex-1 flex-col gap-4 p-7 sm:p-8">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[13px] text-muted">{s.n}</span>
-          <span class:list={['h-1.5 w-10 rounded-[3px]', s.bar]} aria-hidden="true"></span>
-        </div>
-        <h3 class="text-[30px] font-extrabold tracking-[-0.03em] text-navy">{s.title}</h3>
-        <p class="text-[16px] leading-relaxed text-ink">{s.body}</p>
-        <ul class="flex flex-col gap-2.5 border-t border-line pt-4">
-          {s.points.map((p) => (
-            <li class="flex gap-2.5 text-[14px] leading-normal text-muted">
-              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" class="mt-0.5 flex-none text-eyebrow">
-                <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              {p}
-            </li>
-          ))}
-        </ul>
-        </div>
-      </li>
-    ))}
-  </ol>
-</Section>
+<section id="how" class="section-y scroll-mt-20 bg-page" aria-labelledby="how-heading">
+  <div class="container-page grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:sticky lg:top-28 lg:col-span-5">
+      <Image src={workshop} alt="An instructor teaching a class of developers" widths={[480, 800, 1000]} sizes="(min-width: 1024px) 40vw, 100vw" class="aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-[4/5]" />
+    </div>
+    <div class="lg:col-span-7">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-heading" class="h-display mt-3 text-navy">Watching isn’t the finish line. Proving it is.</h2>
+      <ol class="mt-10">
+        {steps.map((s, i) => (
+          <li class="grid grid-cols-[3rem_1fr] gap-x-5 border-t border-line py-7 sm:grid-cols-[4.5rem_1fr]">
+            <span class="text-[32px] leading-none font-extrabold tracking-[-0.04em] text-eyebrow sm:text-[44px]" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="flex items-center gap-2.5 text-xl font-bold text-navy">
+                <svg class="h-5 w-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icon} />
+                {s.title}
+              </h3>
+              <p class="mt-2 max-w-[36em] text-[17px] leading-relaxed text-ink">{s.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

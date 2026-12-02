@@ -4,20 +4,20 @@ import Hero from '../components/sections/Hero.astro';
 import How from '../components/sections/How.astro';
 import Levels from '../components/sections/Levels.astro';
 import Series from '../components/sections/Series.astro';
-import Credentials from '../components/sections/Credentials.astro';
-import Teams from '../components/sections/Teams.astro';
 import Pricing from '../components/sections/Pricing.astro';
+import Teams from '../components/sections/Teams.astro';
+import Verify from '../components/sections/Verify.astro';
 import Faq from '../components/sections/Faq.astro';
-import Cta from '../components/sections/Cta.astro';
 ---
 <Base>
+  {/* The app's landing (welcome.blade.php) in the same order, set as alternating
+      light sections and full-bleed midnight photo bands. */}
   <Hero />
   <How />
   <Levels />
   <Series />
-  <Credentials />
-  <Teams />
   <Pricing />
+  <Teams />
+  <Verify />
   <Faq />
-  <Cta />
 </Base>
