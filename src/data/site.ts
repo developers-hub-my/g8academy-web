@@ -9,8 +9,9 @@ export const site = {
   // One host. The static marketing pages answer at `/`; the application owns
   // /catalogue, /learn, /verify and the rest. Verify URLs are permanent and
   // public, so this value can never change once a credential has been issued.
-  url: 'https://academy.devhub.my',
-  app: 'https://academy.devhub.my',
+  // (Moved from academy.devhub.my before any was issued; the old host 301s here.)
+  url: 'https://devhubacademy.my',
+  app: 'https://devhubacademy.my',
   email: 'hello@devhub.my',
 } as const;
 

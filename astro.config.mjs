@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://academy.devhub.my',
+  site: 'https://devhubacademy.my',
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 });
