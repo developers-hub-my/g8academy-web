@@ -37,32 +37,11 @@ Two rules govern colour, and both come from the product, not from taste:
 
 Tailwind v4 does **not** support `@theme` nested inside `@media` — doing so silently hoists the dark values and drops the light palette entirely. Dark mode overrides plain custom properties on `:root` inside a normal media query instead.
 
-`--color-navy` flips light in dark mode, so it must **never** back white text. Use `bg-midnight` (dark in both themes) for midnight bands — see `src/components/sections/Cta.astro`.
+`--color-navy` flips light in dark mode, so it must **never** back white text. Use `bg-midnight` (dark in both themes) for midnight bands — see `src/components/sections/Hero.astro`.
 
 ## Content
 
-Copy, levels, pricing and FAQ live in `src/data/site.ts`. Sections are in `src/components/sections/` and composed in `src/pages/index.astro`.
-
-## Photo credits
-
-Landing photos live in `public/images/landing/` and are used under the [Unsplash License](https://unsplash.com/license).
-
-| File | Photo | Photographer |
-|---|---|---|
-| `series-docker.jpg` | [unsplash.com/photos/3jtEN0ZxT4Y](https://unsplash.com/photos/3jtEN0ZxT4Y) | [Bernd Dittrich](https://unsplash.com/@hdbernd) |
-| `series-laravel.jpg` | [unsplash.com/photos/OqtafYT5kTw](https://unsplash.com/photos/OqtafYT5kTw) | [Ilya Pavlov](https://unsplash.com/@ilyapavlov) |
-| `series-api.jpg` | [unsplash.com/photos/ieic5Tq8YMk](https://unsplash.com/photos/ieic5Tq8YMk) | [Chris Ried](https://unsplash.com/@cdr6934) |
-| `series-identity.jpg` | [unsplash.com/photos/mT7lXZPjk7U](https://unsplash.com/photos/mT7lXZPjk7U) | [FlyD](https://unsplash.com/@flyd2069) |
-| `series-gateway.jpg` | [unsplash.com/photos/VHmBX7FnXw0](https://unsplash.com/photos/VHmBX7FnXw0) | [Domaintechnik](https://unsplash.com/@fslfsl) |
-| `series-architecture.jpg` | [unsplash.com/photos/26MJGnCM0Wc](https://unsplash.com/photos/26MJGnCM0Wc) | [Kaleidico](https://unsplash.com/@kaleidico) |
-| `teams.jpg` | [unsplash.com/photos/QckxruozjRg](https://unsplash.com/photos/QckxruozjRg) | [Annie Spratt](https://unsplash.com/@anniespratt) |
-| `hero.jpg` | [unsplash.com/photos/fdGTi4IcaJc](https://unsplash.com/photos/fdGTi4IcaJc) | [Abu Saeid](https://unsplash.com/@abusaeid01) |
-| `step-learn.jpg` | [unsplash.com/photos/FnR2U1lXsBQ](https://unsplash.com/photos/FnR2U1lXsBQ) | [Dan Farrell](https://unsplash.com/@farreal) |
-| `step-prove.jpg` | [unsplash.com/photos/vZJdYl5JVXY](https://unsplash.com/photos/vZJdYl5JVXY) | [Kaitlyn Baker](https://unsplash.com/@kaitlynbaker) |
-| `step-show.jpg` | [unsplash.com/photos/jEpZNyFSQwQ](https://unsplash.com/photos/jEpZNyFSQwQ) | [Vitaly Gariev](https://unsplash.com/@silverkblack) |
-| `workshop.jpg` | [unsplash.com/photos/vBg0dxwfIYM](https://unsplash.com/photos/vBg0dxwfIYM) | [Vitaly Gariev](https://unsplash.com/@silverkblack) |
-| `credentials.jpg` | [unsplash.com/photos/9si2noVCVH8](https://unsplash.com/photos/9si2noVCVH8) | [Resume Genius](https://unsplash.com/@resumegenius) |
-| `cta.jpg` | [unsplash.com/photos/4mHaSX8zvJI](https://unsplash.com/photos/4mHaSX8zvJI) | [Jannis Brandt](https://unsplash.com/@jannisbrandt) |
+Copy, levels, the launch catalogue, pricing and FAQ live in `src/data/site.ts`. The landing follows the app's former `welcome.blade.php`: same sections, copy and prices. Sections are in `src/components/sections/` and composed in `src/pages/index.astro`.
 
 ---
 

@@ -1,0 +1,23 @@
+---
+/* Hiring: the real verify desk, a GET form straight into the app. */
+import { site } from '../../data/site';
+---
+<section id="verify" class="mt-16 scroll-mt-24 rounded-2xl border border-line bg-surface p-6 sm:p-10" aria-labelledby="verify-heading">
+  <div class="grid items-center gap-8 lg:grid-cols-2">
+    <div>
+      <p class="eyebrow">Hiring?</p>
+      <h2 id="verify-heading" class="mt-2 text-3xl font-extrabold tracking-tight text-navy text-balance">Check a credential in one click.</h2>
+      <p class="mt-2 text-muted">Paste the ID or link from a CV. You’ll see the holder, level, what was tested, the certificate version and whether it is valid, expired or revoked. No account needed.</p>
+    </div>
+    <form method="get" action={`${site.app}/verify`} class="flex flex-col gap-2 sm:flex-row" role="search">
+      <label for="cred-id" class="sr-only">Credential ID or verify link</label>
+      <input id="cred-id" name="id" type="text" required autocomplete="off" spellcheck="false"
+        class="h-12 min-w-0 flex-1 rounded-md border border-line-strong bg-page px-3 font-mono text-sm text-navy placeholder:font-sans placeholder:text-muted"
+        placeholder="urn:uuid:… or a verify link" />
+      <button type="submit" class="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent px-5 font-semibold text-accent-fg transition-opacity duration-200 hover:opacity-90">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 11 2 2 4-4" /><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+        Verify
+      </button>
+    </form>
+  </div>
+</section>

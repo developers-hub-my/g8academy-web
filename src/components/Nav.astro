@@ -4,14 +4,14 @@ import ThemeToggle from './ThemeToggle.astro';
 import { site } from '../data/site';
 
 const links = [
-  { href: '/#series', label: 'Series' },
   { href: '/#how', label: 'How it works' },
-  { href: '/#credentials', label: 'Credentials' },
-  { href: '/#teams', label: 'For teams' },
+  { href: '/#levels', label: 'Levels' },
+  { href: '/#series', label: 'Certificates' },
   { href: '/#pricing', label: 'Pricing' },
   { href: '/docs/', label: 'Guides' },
 ];
-const start = `${site.app}/catalogue`;
+const start = `${site.app}/register`;
+const signIn = `${site.app}/login`;
 ---
 <header class="on-midnight sticky top-0 z-40 border-b border-midnight-line bg-midnight/95 backdrop-blur-md">
   <nav class="container-page flex h-[72px] items-center justify-between gap-4" aria-label="Main">
@@ -31,11 +31,11 @@ const start = `${site.app}/catalogue`;
       <a href="/#verify" class="hidden px-2.5 py-3 text-[14px] font-medium text-midnight-ink transition-colors duration-200 hover:text-white lg:inline-block">
         Verify a credential
       </a>
-      <a href={site.app} class="hidden rounded-[10px] border border-[#3b3e6b] px-4 py-3 text-[14px] font-semibold text-white transition-colors duration-200 hover:border-mist sm:inline-block">
+      <a href={signIn} class="hidden rounded-[10px] border border-[#3b3e6b] px-4 py-3 text-[14px] font-semibold text-white transition-colors duration-200 hover:border-mist sm:inline-block">
         Sign in
       </a>
       <a href={start} class="hidden rounded-[10px] bg-coral px-[18px] py-3 text-[14px] font-bold whitespace-nowrap text-midnight transition-opacity duration-200 hover:opacity-90 sm:inline-block">
-        Start learning
+        Start free
       </a>
       <ThemeToggle />
 
@@ -61,8 +61,8 @@ const start = `${site.app}/catalogue`;
               <a href="/#verify" class="block rounded-[8px] px-3 py-3 text-[16px] font-medium text-midnight-ink hover:bg-midnight-2 hover:text-white">Verify a credential</a>
             </li>
             <li class="mt-3 grid gap-2 border-t border-midnight-line pt-4 sm:hidden">
-              <a href={site.app} class="block rounded-[10px] border border-[#3b3e6b] px-4 py-3 text-center text-[15px] font-semibold text-white">Sign in</a>
-              <a href={start} class="block rounded-[10px] bg-coral px-4 py-3 text-center text-[15px] font-bold text-midnight">Start learning</a>
+              <a href={signIn} class="block rounded-[10px] border border-[#3b3e6b] px-4 py-3 text-center text-[15px] font-semibold text-white">Sign in</a>
+              <a href={start} class="block rounded-[10px] bg-coral px-4 py-3 text-center text-[15px] font-bold text-midnight">Start free</a>
             </li>
           </ul>
         </div>

@@ -1,0 +1,10 @@
+---
+/** The mark with the bars up to `level` lit, the rest dimmed. Decorative (same as the app's level-bars). */
+interface Props { level: number; dim?: string; class?: string }
+const { level, dim = 'fill-midnight-line', class: cls = 'h-6 w-6' } = Astro.props;
+---
+<svg viewBox="0 0 66 73" class={cls} aria-hidden="true" focusable="false">
+  <rect y="43" width="17" height="30" rx="3" class={level >= 1 ? 'fill-[#51a2ff]' : dim} />
+  <rect x="24.7" y="22" width="17" height="51" rx="3" class={level >= 2 ? 'fill-[#615fff]' : dim} />
+  <rect x="49.4" width="17" height="73" rx="3" class={level >= 3 ? 'fill-coral' : dim} />
+</svg>

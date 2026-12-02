@@ -20,82 +20,49 @@ export type Level = {
   value: 'fundamentals' | 'practitioner' | 'architect';
   name: string;
   claim: string;
-  body: string;
   hours: string;
   assessment: string;
+  requires: string;
   price: number;
-  /** colour-reverse level mark, for midnight grounds */
-  mark: string;
 };
 
-/** The three levels = the three bars of the mark. */
+/** The three levels = the three bars of the mark. Copy and prices follow the app (Level enum, PriceList). */
 export const levels: Level[] = [
-  {
-    n: 1,
-    value: 'fundamentals',
-    name: 'Fundamentals',
-    claim: 'You can use it.',
-    body: 'Core concepts and the everyday commands, checked with a timed quiz mapped to stated learning outcomes.',
-    hours: '4–6 h',
-    assessment: 'Timed quiz',
-    price: 149,
-    mark: '/brand/level_1-fundamentals_colour-reverse.svg',
-  },
-  {
-    n: 2,
-    value: 'practitioner',
-    name: 'Practitioner',
-    claim: 'You can run it in production.',
-    body: 'Real configurations, failure cases and security, checked with a timed quiz drawn from a randomised pool.',
-    hours: '6–10 h',
-    assessment: 'Timed quiz',
-    price: 249,
-    mark: '/brand/level_2-practitioner_colour-reverse.svg',
-  },
-  {
-    n: 3,
-    value: 'architect',
-    name: 'Architect',
-    claim: 'You can design it and lead a team through it.',
-    body: 'Trade-offs, scaling and governance, checked with a quiz plus a practical task graded against a published rubric.',
-    hours: '10–12 h',
-    assessment: 'Quiz + practical',
-    price: 399,
-    mark: '/brand/level_3-architect_colour-reverse.svg',
-  },
+  { n: 1, value: 'fundamentals', name: 'Fundamentals', claim: 'You can use it.', hours: '4–6 h', assessment: 'Quiz + guided lab', requires: 'Nothing, start here', price: 149 },
+  { n: 2, value: 'practitioner', name: 'Practitioner', claim: 'You can run it in production.', hours: '6–10 h', assessment: 'Hands-on lab exam', requires: 'Both Fundamentals', price: 249 },
+  { n: 3, value: 'architect', name: 'Architect', claim: 'You can design it and lead a team through it.', hours: '10–12 h', assessment: 'Capstone + panel defence', requires: 'A Practitioner credential + approved proposal', price: 399 },
 ];
 
-export const levelByName = Object.fromEntries(levels.map((l) => [l.name, l])) as Record<string, Level>;
-
-export const steps = [
-  {
-    n: '01',
-    title: 'Learn',
-    photo: '/images/landing/step-learn.jpg',
-    photoAlt: 'Headphones resting beside an open laptop, ready for a lesson',
-    bar: 'bg-l1',
-    body: 'Watch a series of short, focused episodes built around one real system, not a slide deck. 4 to 12 hours, not a semester.',
-    points: ['Captions and playback speed', 'Resume where you stopped', 'Code and config for every episode'],
-  },
-  {
-    n: '02',
-    title: 'Prove',
-    photo: '/images/landing/step-prove.jpg',
-    photoAlt: 'Hands typing on a laptop keyboard',
-    bar: 'bg-l2',
-    body: 'Take the assessment for that series: a timed quiz, every question mapped to a stated learning outcome. Architect adds a practical task marked against a published rubric.',
-    points: ['Pass mark 70%', 'A per-outcome breakdown of your result', '2 attempts with a credential, extra attempts RM 49'],
-  },
-  {
-    n: '03',
-    title: 'Show',
-    photo: '/images/landing/step-show.jpg',
-    photoAlt: 'A candidate and an interviewer shaking hands across a desk',
-    bar: 'bg-l3',
-    body: 'Pass and a signed Open Badge 3.0 is issued within a minute, with its own public page, ready for your CV, LinkedIn or a client proposal.',
-    points: ['Public verify link, no account needed', 'Bound to the series version you passed', 'Add to LinkedIn in one step'],
-  },
+/** The launch catalogue in path order (app: BrowseCatalogue::inPathOrder). Not yet published. */
+export const certificates = [
+  { slug: 'software-engineering-fundamentals', level: 1, track: 'Foundation', title: 'Software Engineering Fundamentals', tagline: 'Build, version and test an app as a team.' },
+  { slug: 'devops-fundamentals', level: 1, track: 'Platform engineering', title: 'DevOps Fundamentals', tagline: 'Package an app and ship it automatically.' },
+  { slug: 'devops-platform-engineering', level: 2, track: 'Platform engineering', title: 'DevOps & Platform Engineering', tagline: 'Run an app across test and live setups.' },
+  { slug: 'api-integration', level: 2, track: 'API-first', title: 'API & Integration', tagline: 'Connect systems and keep them secure.' },
+  { slug: 'observability-security', level: 2, track: 'Observability', title: 'Observability & Security', tagline: 'Spot problems in a live app and fix them.' },
+  { slug: 'modern-application-development', level: 2, track: 'Cross-platform mobile', title: 'Modern Application Development', tagline: 'Build a web app with a companion mobile app.' },
+  { slug: 'solutions-architect', level: 3, track: 'All tracks', title: 'Solutions Architect', tagline: 'Design a full system and defend it to a panel.' },
+  { slug: 'platform-devops-architect', level: 3, track: 'Platform · Observability', title: 'Platform & DevOps Architect', tagline: 'Design a platform for a real organisation.' },
 ] as const;
+
+/** Prices in MYR, excluding SST (app: PriceList + config/academy.php). */
+export const pricing = {
+  sst: 8,
+  monthly: 39,
+  annual: 349,
+  lifetime: 1745,
+  attempts: 2,
+  extraAttempt: 49,
+  previewEpisodes: 2,
+  passMark: 70,
+  unlockAt: 90,
+  seatMinimum: 20,
+  seatPrice: 249,
+} as const;
+
+/** "RM 1,745" / "RM 29.08", the app's Offer::amount() format. */
+export const rm = (n: number) =>
+  `RM ${n.toLocaleString('en-MY', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
 export const faqs = [
   {
@@ -116,7 +83,7 @@ export const faqs = [
   },
   {
     q: 'What do Fundamentals, Practitioner and Architect mean?',
-    a: 'Fundamentals: you can use it. Practitioner: you can run it in production. Architect: you can design it and lead a team through it. Fundamentals and Practitioner are assessed with a timed quiz; Architect adds a practical graded against a rubric.',
+    a: 'Fundamentals: you can use it, assessed with a quiz and a guided lab. Practitioner: you can run it in production, assessed with a hands-on lab exam. Architect: you can design it and lead a team through it, assessed with a capstone defended to a panel.',
   },
   {
     q: 'How does an employer verify a credential?',

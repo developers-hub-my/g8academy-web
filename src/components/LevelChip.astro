@@ -1,0 +1,14 @@
+---
+/** A level named in words with its bar colour as a square, never colour alone. Not a status tone. */
+import { levels } from '../data/site';
+interface Props { level: number }
+const l = levels[Astro.props.level - 1];
+const tone = [
+  ['bg-l1/10 text-primary', 'bg-l1'],
+  ['bg-l2/10 text-eyebrow', 'bg-l2'],
+  ['bg-l3/10 text-navy', 'bg-l3'],
+][l.n - 1];
+---
+<span class:list={['inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap', tone[0]]}>
+  <span class:list={['h-2 w-2 rounded-sm', tone[1]]} aria-hidden="true"></span>{l.name}
+</span>
