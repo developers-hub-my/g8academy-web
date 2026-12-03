@@ -143,10 +143,15 @@ How a series is assessed depends on its level. You can see this on the **Rubric*
   * A: null
   * B: 0    <- correct
   > Sum over nothing is zero.
+
+- [ ] Which pattern hands a class its collaborators?
+  = Dependency injection
+  = DI
 ```
 
    - `## Outcome 0` maps the questions under it to your **first** learning outcome, `## Outcome 1` to the second, and so on. The numbers start at 0, but the screen shows them from 1, so `## Outcome 0` appears as **Outcome 1**.
    - `- [ ]` starts a question. Each `* A:` line is an option. Mark the right answer with `<- correct`. Mark more than one and it becomes a multi-select question.
+   - For a short-answer question, write `= ` lines instead of options, one per accepted answer. The learner types the answer, and it matches any accepted one, ignoring capitals and extra spaces. A question has options or accepted answers, never both.
    - A line starting with `>` is the explanation.
    - Tick **Replace the current bank** to swap the whole bank. The old questions are switched off, never deleted, so past attempts still grade.
 
